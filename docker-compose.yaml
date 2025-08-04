@@ -1,0 +1,22 @@
+services:
+  date:
+    image: 737373737/result-date
+    build:
+      dockerfile: date.dockerfile
+  result:
+    image: 737373737/result-test
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    depends_on:
+      - date
+
+  nginx:
+    image: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./static:/static
